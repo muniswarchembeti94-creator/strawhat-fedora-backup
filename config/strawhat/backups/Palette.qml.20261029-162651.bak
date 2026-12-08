@@ -1,0 +1,12 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+Singleton {
+    readonly property color background: "#0c100c"
+    readonly property color surfaceHigh: "#1c211c"
+    readonly property color gold: "#95d5a7"
+    readonly property color textOnGold: "#00391d"
+    readonly property color text: "#dfe4dd"
+    readonly property color textSecondary: "#c0c9bf"
+    readonly property color outline: "#8b938a"
+}

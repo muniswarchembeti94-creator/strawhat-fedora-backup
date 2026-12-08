@@ -1,0 +1,39 @@
+# STRAW HAT — Emerald Glass
+
+# Emerald palette
+palette = 0=#071A12
+palette = 1=#B85C68
+palette = 2=#39C982
+palette = 3=#B5C98A
+palette = 4=#398F68
+palette = 5=#65B88D
+palette = 6=#54C9A0
+palette = 7=#DDF5E6
+palette = 8=#345344
+palette = 9=#E07883
+palette = 10=#65E6A0
+palette = 11=#D0E6A3
+palette = 12=#55B987
+palette = 13=#91D9AF
+palette = 14=#80E8C0
+palette = 15=#F2FFF5
+
+# Window
+window-decoration = false
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+# Emerald frosted glass
+background = #071A12
+background-opacity = 0.58
+background-blur = true
+
+foreground = #DDF5E6
+cursor-color = #65E6A0
+cursor-text = #071A12
+
+selection-background = #245D40
+selection-foreground = #FFFFFF
+
+# Typography
+font-family = JetBrains Mono
+font-size = 12

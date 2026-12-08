@@ -1,0 +1,62 @@
+# STRAW HAT — Emerald Glass
+
+font_family      JetBrains Mono
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        11.5
+
+# Glass background
+background       #101827
+foreground       #EAF0F7
+background_opacity 0.84
+
+# Emerald palette
+selection_foreground #101827
+selection_background #78A8CC
+
+cursor              #78A8CC
+cursor_text_color   #101827
+
+color0  #17263B
+color1  #f07178
+color2  #78A8CC
+color3  #e0c878
+color4  #5490CC
+color5  #c792ea
+color6  #78A8CC
+color7  #EAF0F7
+
+color8  #4878C0
+color9  #ff8b92
+color10 #78A8CC
+color11 #f5df9b
+color12 #78A8CC
+color13 #d9a8ff
+color14 #A8C0D8
+color15 #ffffff
+
+# Minimal window
+hide_window_decorations yes
+window_padding_width 12
+confirm_os_window_close 0
+enable_audio_bell no
+
+# EMERALD GLASS OVERRIDE
+background #101827
+background_opacity 0.72
+background_blur 32
+
+# Rich emerald glass palette
+foreground #EAF0F7
+selection_background #284B70
+selection_foreground #EAF0F7
+cursor #78A8CC
+cursor_text_color #101827
+
+# Subtle green window edge
+active_border_color #5490CC
+inactive_border_color #203A5B
+
+# StrawHat wallpaper-generated colours
+include ~/.config/kitty/strawhat-dynamic.conf

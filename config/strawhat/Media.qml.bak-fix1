@@ -1,0 +1,92 @@
+import QtQuick
+import Quickshell.Io
+import Quickshell.Services.Mpris
+
+Row {
+    id: root
+    spacing: 10
+
+    readonly property var player: {
+        const list = Mpris.players?.values ?? [];
+        return list.find(p => p.isPlaying) ?? list[0] ?? null;
+    }
+    readonly property bool playing: player?.isPlaying ?? false
+    visible: player !== null
+
+    // Visualizer: cava runs only while something is playing
+    Process {
+        id: cava
+        running: root.playing
+        command: ["sh", "-c", "exec cava -p \"$HOME/.config/strawhat/cava.conf\""]
+        stdout: SplitParser {
+            onRead: data => {
+                const parts = data.split(";").filter(s => s !== "");
+                bars.values = parts.map(s => Math.min(1, Number(s) / 100));
+            }
+        }
+        onRunningChanged: if (!running) bars.values = []
+    }
+
+    CavaBars {
+        id: bars
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        width: Math.min(implicitWidth, Config.mediaTextMaxWidth)
+        elide: Text.ElideRight
+        text: (root.player?.trackTitle ?? "")
+              + (root.player?.trackArtist ? " • " + root.player.trackArtist : "")
+        color: Theme.text
+        font.pixelSize: Theme.fontSize
+    }
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            name: "prev"
+            opacity: (root.player?.canGoPrevious ?? false) ? 1 : 0.35
+            MouseArea {
+                anchors.fill: parent
+                enabled: root.player?.canGoPrevious ?? false
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player.previous()
+            }
+        }
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 24; height: 24; radius: 12
+            color: Theme.gold
+            Glyph {
+                anchors.centerIn: parent
+                width: 14; height: 14
+                name: root.playing ? "pause" : "play"
+                color: Theme.textOnGold
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player?.togglePlaying()
+            }
+        }
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            name: "next"
+            opacity: (root.player?.canGoNext ?? false) ? 1 : 0.35
+            MouseArea {
+                anchors.fill: parent
+                enabled: root.player?.canGoNext ?? false
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player.next()
+            }
+        }
+    }
+}

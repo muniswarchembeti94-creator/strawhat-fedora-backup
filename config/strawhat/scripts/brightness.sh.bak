@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Straw Hat brightness helper:  brightness.sh up|down [percent]
+# Talks to systemd-logind, so it needs no extra packages and no root.
+set -u
+
+dir=$(ls -d /sys/class/backlight/*/ 2>/dev/null | head -n 1)
+[ -n "$dir" ] || { echo "brightness: no backlight device found" >&2; exit 1; }
+
+name=$(basename "$dir")
+max=$(cat "$dir/max_brightness")
+cur=$(cat "$dir/brightness")
+pct=${2:-5}
+
+step=$(( max * pct / 100 ))
+[ "$step" -ge 1 ] || step=1
+floor=$(( max / 100 ))          # never go fully black
+[ "$floor" -ge 1 ] || floor=1
+
+case "${1:-}" in
+    up)   new=$(( cur + step )); [ "$new" -le "$max" ] || new=$max ;;
+    down) new=$(( cur - step )); [ "$new" -ge "$floor" ] || new=$floor ;;
+    *)    echo "usage: $0 up|down [percent]" >&2; exit 2 ;;
+esac
+
+busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+    org.freedesktop.login1.Session SetBrightness ssu backlight "$name" "$new" > /dev/null

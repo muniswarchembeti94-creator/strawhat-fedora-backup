@@ -1,0 +1,4 @@
+module StrawHat.ThemeSwitcher
+singleton Theme 1.0 Theme.qml
+ThemeSwitcher 1.0 ThemeSwitcher.qml
+DefaultTheme 1.0 DefaultTheme.qml

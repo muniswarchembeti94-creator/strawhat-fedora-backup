@@ -1,0 +1,129 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: false;
+    drun-display-format: "{name}";
+    font: "monospace 10";
+}
+
+* {
+    background-color: transparent;
+    text-color: #f0e6cc;
+    font: "monospace 10";
+}
+
+window {
+    width: 23%;
+    location: center;
+    anchor: center;
+    transparency: "real";
+    background-color: rgba(21, 16, 17, 0.94);
+    border: 1px;
+    border-color: #e0a84f;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+mainbox {
+    background-color: transparent;
+    orientation: vertical;
+    spacing: 5px;
+    children: [
+        textbox-title,
+        textbox-caption,
+        inputbar,
+        listview,
+        textbox-footer
+    ];
+}
+
+textbox-title {
+    background-color: transparent;
+    text-color: #e0a84f;
+    font: "monospace bold 12";
+    padding: 2px 3px 0px 3px;
+    content: "STRAW HAT";
+}
+
+textbox-caption {
+    background-color: transparent;
+    text-color: #a99a88;
+    font: "monospace 8";
+    padding: 0px 3px 10px 3px;
+    content: "APPLICATION LAUNCHER";
+}
+
+inputbar {
+    background-color: rgba(42, 30, 32, 0.95);
+    border: 1px;
+    border-color: #6b1522;
+    border-radius: 9px;
+    padding: 11px 10px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: #ffd166;
+    font: "monospace bold 10";
+    padding: 0px 2px;
+}
+
+entry {
+    background-color: transparent;
+    text-color: #fff1dc;
+    placeholder: "Search apps...";
+    placeholder-color: #938477;
+    cursor-color: #e0a84f;
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines: 8;
+    fixed-height: true;
+    spacing: 4px;
+    scrollbar: false;
+    padding: 10px 0px 4px 0px;
+}
+
+element {
+    background-color: transparent;
+    text-color: #d6c8a8;
+    border: 1px;
+    border-color: transparent;
+    border-radius: 7px;
+    padding: 9px 10px;
+    spacing: 8px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: #d6c8a8;
+}
+
+element alternate.normal {
+    background-color: rgba(46, 36, 37, 0.28);
+    text-color: #d6c8a8;
+}
+
+element selected.normal {
+    background-color: rgba(74, 26, 34, 0.96);
+    text-color: #fff1dc;
+    border: 1px;
+    border-color: #e0a84f;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+textbox-footer {
+    background-color: transparent;
+    text-color: #928171;
+    font: "monospace 8";
+    padding: 8px 3px 0px 3px;
+    content: "UP/DOWN  MOVE     ENTER  OPEN";
+}

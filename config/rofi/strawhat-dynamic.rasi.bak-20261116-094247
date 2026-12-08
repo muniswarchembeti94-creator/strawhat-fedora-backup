@@ -1,0 +1,9 @@
+* {
+    cream: #79d7c1;
+    ivory: #dfe3e0;
+    muted: #87938f;
+    outline: #3e494538;
+    glass: #101413FF;
+    card: #1c211fCC;
+    sel-bg: #79d7c140;
+}

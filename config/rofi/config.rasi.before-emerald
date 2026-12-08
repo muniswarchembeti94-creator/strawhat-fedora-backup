@@ -1,0 +1,54 @@
+* {
+  bg: #08090df2;
+  bg-alt: #19191b;
+  fg: #E8DDC5;
+  muted: #77736a;
+  accent: #E8DDC5;
+
+  background-color: transparent;
+  text-color: @fg;
+}
+
+window {
+  background-color: @bg;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 14px;
+  width: 560px;
+}
+
+mainbox {
+  padding: 14px;
+  spacing: 10px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border-radius: 10px;
+  padding: 10px 12px;
+  spacing: 8px;
+}
+
+prompt {
+  text-color: @accent;
+}
+
+entry {
+  text-color: @fg;
+}
+
+listview {
+  lines: 8;
+  spacing: 4px;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+element selected.normal {
+  background-color: #3A3329;
+  text-color: #E8DDC5;
+}

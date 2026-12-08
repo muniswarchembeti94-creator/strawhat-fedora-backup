@@ -1,0 +1,94 @@
+System:
+  Host: fedora Kernel: 7.3.6-200.fc44.x86_64 arch: x86_64 bits: 64
+    compiler: gcc v: 16.2.1 clocksource: tsc
+  Desktop: niri v: N/A vt: 2 dm: 1: GDM v: 50.3 2: SDDM note: stopped
+    Distro: Fedora Linux 44 (Workstation Edition)
+Machine:
+  Type: Laptop System: Acer product: Aspire A315-58 v: V1.37
+    serial: <superuser required>
+  Mobo: TGL model: Camellia_TL v: V1.37 serial: <superuser required>
+    part-nu: 0000000000000000 uuid: <superuser required> Firmware: UEFI
+    vendor: Insyde v: 1.37 date: 06/24/2026
+Battery:
+  ID-1: BAT1 charge: 21 Wh (100%) condition: 21/41.8 Wh (50.2%) volts: 12.67
+    min: 11.25 model: LGC AP19B8K type: Li-ion serial: 28561 charging:
+    status: full cycles: 135
+CPU:
+  Info: quad core model: 11th Gen Intel Core i5-1135G7 bits: 64 type: MT MCP
+    smt: enabled arch: Tiger Lake rev: 1 cache: L1: 320 KiB L2: 5 MiB L3: 8 MiB
+  Speed (MHz): avg: 1108 min/max: 400/4200 cores: 1: 1108 2: 1108 3: 1108
+    4: 1108 5: 1108 6: 1108 7: 1108 8: 1108 bogomips: 38707
+  Flags-basic: avx avx2 ht lm nx pae sse sse2 sse3 sse4_1 sse4_2 ssse3 vmx
+Graphics:
+  Device-1: Intel TigerLake-LP GT2 [Iris Xe Graphics]
+    vendor: Acer Incorporated ALI driver: i915 v: kernel arch: Xe ports:
+    active: eDP-1 empty: HDMI-A-1 bus-ID: 0000:00:02.0 chip-ID: 8086:9a49
+    class-ID: 0300
+  Device-2: Quanta HD User Facing driver: uvcvideo type: USB rev: 2.0
+    speed: 480 Mb/s lanes: 1 bus-ID: 1-8:2 chip-ID: 0408:a061 class-ID: 0e02
+  Display: wayland server: Xwayland v: 24.1.15 compositor: niri driver:
+    gpu: i915 display-ID: 1
+  Monitor-1: eDP-1 model: ChiMei InnoLux 0x15f5 res: mode: 1920x1080 hz: 60
+    scale: 100% (1) dpi: 142 size: 344x193mm (13.54x7.6") diag: 394mm (15.5")
+    modes: 1920x1080
+  API: OpenGL v: 4.6 vendor: intel mesa v: 26.2.7 glx-v: 1.4 es-v: 3.2
+    direct-render: yes renderer: Mesa Intel Iris Xe Graphics (TGL GT2)
+    device-ID: 8086:9a49
+  API: Vulkan v: 1.4.341 layers: 8 surfaces: N/A device: 0
+    type: integrated-gpu driver: mesa intel device-ID: 8086:9a49 device: 1
+    type: cpu driver: mesa llvmpipe device-ID: 10005:0000
+  API: EGL Message: EGL data requires eglinfo. Check --recommends.
+  Info: Tools: api: glxinfo,vulkaninfo gpu: gputop, intel_gpu_top, lsgpu
+    wl: wlr-randr x11: xdriinfo, xdpyinfo, xprop, xrandr
+Audio:
+  Device-1: Intel 500 Series Family On-Package High Definition Audio
+    vendor: Acer Incorporated ALI driver: sof-audio-pci-intel-tgl
+    bus-ID: 0000:00:1f.3 chip-ID: 8086:a0c8 class-ID: 0401
+  API: ALSA v: k7.3.6-200.fc44.x86_64 status: kernel-api
+  Server-1: PipeWire v: 1.6.12 status: active with: 1: pipewire-pulse
+    status: active 2: wireplumber status: active 3: pipewire-alsa type: plugin
+    4: pw-jack type: plugin
+Network:
+  Device-1: Intel Wi-Fi 6 AX201 driver: iwlwifi v: kernel bus-ID: 0000:00:14.3
+    chip-ID: 8086:a0f0 class-ID: 0280
+  IF: wlan0 state: up mac: c8:cb:9e:7c:5e:cf
+  Device-2: Realtek RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet
+    vendor: Acer Incorporated ALI driver: r8169 v: kernel port: 3000
+    bus-ID: 0000:01:00.0 chip-ID: 10ec:8168 class-ID: 0200
+  IF: enp1s0 state: down mac: 08:8f:c3:8b:d3:43
+Bluetooth:
+  Device-1: Intel Bluetooth 9460/9560 Jefferson Peak (JfP) driver: btusb
+    v: 0.8 type: USB rev: 2.0 speed: 12 Mb/s lanes: 1 bus-ID: 1-10:3
+    chip-ID: 8087:0aaa class-ID: e001
+  Report: btmgmt ID: hci0 rfk-id: 2 state: up address: C8:CB:9E:7C:5E:D3
+    bt-v: 5.1 lmp-v: 10 class-ID: 7c010c
+RAID:
+  Hardware-1: Intel Volume Management Device NVMe RAID Controller driver: vmd
+    v: 0.6 port: N/A bus-ID: 0000:00:0e.0 chip-ID: 8086:9a0b rev: class-ID: 0104
+Drives:
+  Local Storage: total: 476.94 GiB used: 347.4 GiB (72.8%)
+  ID-1: /dev/nvme0n1 vendor: SK Hynix model: HFM512GD3JX016N
+    size: 476.94 GiB speed: 31.6 Gb/s lanes: 4 tech: SSD
+    serial: FYB4N00191310450W fw-rev: 41020C20 temp: 31.9 C scheme: GPT
+Partition:
+  ID-1: / size: 223 GiB used: 151.71 GiB (68.0%) fs: btrfs dev: /dev/nvme0n1p6
+  ID-2: /boot size: 1.9 GiB used: 280.6 MiB (14.4%) fs: ext4
+    dev: /dev/nvme0n1p5
+  ID-3: /boot/efi size: 614.8 MiB used: 20.1 MiB (3.3%) fs: vfat
+    dev: /dev/nvme0n1p4
+  ID-4: /home size: 223 GiB used: 151.71 GiB (68.0%) fs: btrfs
+    dev: /dev/nvme0n1p6
+Swap:
+  ID-1: swap-1 type: zram size: 8 GiB used: 0 KiB (0.0%) priority: 100
+    dev: /dev/zram0
+Sensors:
+  System Temperatures: cpu: 59.0 C mobo: N/A
+  Fan Speeds (rpm): N/A
+Info:
+  Memory: total: 16 GiB available: 15.38 GiB used: 5.56 GiB (36.2%)
+  Processes: 318 Power: uptime: 6h 12m states: freeze,mem,disk
+    suspend: s2idle wakeups: 1 hibernate: platform Init: systemd v: 259
+    default: graphical
+  Packages: pm: rpm pkgs: N/A note: see --rpm pm: flatpak pkgs: 33
+    Compilers: clang: 22.1.8 gcc: 16.2.1 Shell: Bash v: 5.3.9
+    running-in: ghostty inxi: 3.3.41

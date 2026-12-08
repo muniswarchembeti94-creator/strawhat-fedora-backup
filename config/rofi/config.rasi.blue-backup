@@ -1,0 +1,106 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    drun-display-format: "{name}";
+    disable-history: false;
+    sort: true;
+    matching: "fuzzy";
+    hover-select: false;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    kb-cancel: "Escape";
+    kb-accept-entry: "Return";
+}
+
+* {
+    bg:          #151011F2;
+    surface:     #201719F5;
+    surface-alt: #2B1D20FF;
+    gold:        #E0A84FFF;
+    red:         #C0283CFF;
+    text:        #F0E6CCFF;
+    muted:       #A99B86FF;
+
+    background-color: transparent;
+    text-color: @text;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 540px;
+    border: 2px;
+    border-color: @gold;
+    border-radius: 16px;
+    background-color: @bg;
+    padding: 16px;
+}
+
+mainbox {
+    background-color: transparent;
+    border: 0px;
+    padding: 0px;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @surface;
+    border: 0px;
+    border-radius: 10px;
+    padding: 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @gold;
+    background-color: transparent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @text;
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+    cursor: text;
+}
+
+listview {
+    background-color: transparent;
+    border: 0px;
+    spacing: 5px;
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    padding: 0px;
+}
+
+element {
+    background-color: transparent;
+    border: 0px;
+    border-radius: 8px;
+    padding: 9px 10px;
+    spacing: 10px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element selected.normal {
+    background-color: @surface-alt;
+    text-color: @gold;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

@@ -1,0 +1,91 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+PanelWindow {
+    id: bar
+    required property var modelData
+    screen: modelData
+
+    anchors {
+        left: true
+        right: true
+        top: true
+    }
+
+    margins {
+        left: 8
+        right: 8
+        top: 8
+    }
+
+    exclusionMode: ExclusionMode.Auto
+    implicitHeight: 38
+    color: "transparent"
+
+    WlrLayershell.namespace: "strawhat:bar"
+
+    Rectangle {
+        anchors.fill: parent
+        radius: 13
+        color: "#E60B1213"
+        border.width: 1
+        border.color: "#66476455"
+
+        // LEFT: Fedora logo + workspaces
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 15
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 13
+
+            Logo {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Rectangle {
+                width: 1
+                height: 20
+                color: "#80648E75"
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Workspaces {
+                anchors.verticalCenter: parent.verticalCenter
+                outputName: bar.screen.name
+            }
+
+            FocusedWindow {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
+
+        // CENTRE: Music + date + time + weather
+        Row {
+            anchors.centerIn: parent
+            spacing: 14
+
+            Loader {
+                anchors.verticalCenter: parent.verticalCenter
+                source: "Music.qml"
+            }
+
+            Clock {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Loader {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: item ? item.label !== "" : false
+                source: "WeatherWidget.qml"
+            }
+        }
+
+        // RIGHT: System components
+        Status {
+            anchors.right: parent.right
+            anchors.rightMargin: 15
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Straw Hat Quickshell
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs --no-duplicate -p /home/muniswar/.config/strawhat
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

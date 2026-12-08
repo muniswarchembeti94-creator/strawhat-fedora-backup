@@ -1,0 +1,85 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    font: "monospace 11";
+}
+
+* {
+    background: transparent;
+    text-color: #f0e6cc;
+}
+
+window {
+    width: 42%;
+    location: center;
+    anchor: center;
+    transparency: "real";
+    background: #E6151011;
+    border: 2px;
+    border-color: #e0a84f;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+mainbox {
+    background: transparent;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: #F0241C1D;
+    border: 1px;
+    border-color: #6b1522;
+    border-radius: 9px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background: transparent;
+    text-color: #ffd166;
+}
+
+entry {
+    background: transparent;
+    text-color: #f0e6cc;
+}
+
+listview {
+    background: transparent;
+    columns: 1;
+    lines: 7;
+    fixed-height: true;
+    spacing: 5px;
+    scrollbar: false;
+}
+
+element {
+    background: transparent;
+    text-color: #d6c8a8;
+    border-radius: 8px;
+    padding: 9px 10px;
+    spacing: 10px;
+    children: [ element-icon, element-text ];
+    orientation: horizontal;
+}
+
+element selected {
+    background-color: #F54A1A22;
+    text-color: #fff1dc;
+    border: 1px;
+    border-color: #e0a84f;
+}
+
+element-icon {
+    background: transparent;
+    size: 24px;
+}
+
+element-text {
+    background: transparent;
+    text-color: inherit;
+}

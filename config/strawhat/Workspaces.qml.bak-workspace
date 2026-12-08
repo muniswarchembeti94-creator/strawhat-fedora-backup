@@ -1,0 +1,54 @@
+import QtQuick
+
+Row {
+    id: root
+    required property string outputName
+    spacing: 9
+
+    Repeater {
+        model: Niri.workspacesFor(root.outputName)
+
+        delegate: Item {
+            id: workspace
+
+            required property var modelData
+
+            readonly property bool active: modelData.is_active
+
+            width: 18
+            height: 25
+
+            Column {
+                anchors.centerIn: parent
+                spacing: 4
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: workspace.modelData.idx
+                    color: workspace.active ? Theme.text : Theme.textSecondary
+                    font.pixelSize: 12
+                    font.weight: workspace.active ? Font.Bold : Font.Medium
+                }
+
+                Rectangle {
+                    width: 17
+                    height: 2
+                    radius: 2
+                    color: workspace.active ? Theme.gold : "transparent"
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    Behavior on color {
+                        ColorAnimation { duration: 180 }
+                    }
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Niri.focusWorkspace(workspace.modelData.idx)
+            }
+        }
+    }
+}

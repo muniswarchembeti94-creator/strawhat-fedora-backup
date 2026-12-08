@@ -1,0 +1,83 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+PanelWindow {
+    id: bar
+
+    required property var modelData
+    screen: modelData
+
+    anchors {
+        left: true
+        right: true
+        top: Theme.barAtTop
+        bottom: !Theme.barAtTop
+    }
+    margins {
+        left: Theme.barMargin
+        right: Theme.barMargin
+        top: Theme.barAtTop ? Theme.barMargin : 0
+        bottom: Theme.barAtTop ? 0 : Theme.barMargin
+    }
+    exclusionMode: Theme.barAtTop ? ExclusionMode.Auto : ExclusionMode.Ignore
+
+    implicitHeight: Theme.barHeight
+    color: "transparent"
+
+    WlrLayershell.namespace: "strawhat:bar"
+
+    // Invisible helper: turns the wallpaper into the bar colours
+    Loader { source: "WallpaperSampler.qml" }
+
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.barRadius
+        color: Theme.background
+        border.width: 0
+        border.color: Theme.gold
+
+        // Left: logo, workspaces, focused window
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 12
+
+            Logo { anchors.verticalCenter: parent.verticalCenter }
+            Workspaces {
+                anchors.verticalCenter: parent.verticalCenter
+                outputName: bar.screen.name
+            }
+            Loader {
+                anchors.verticalCenter: parent.verticalCenter
+                source: "FocusedWindow.qml"
+            }
+        }
+
+        // Center: clock at the exact center, media on its left, weather on its right
+        Clock {
+            id: clock
+            anchors.centerIn: parent
+        }
+        Loader {
+            anchors.right: clock.left
+            anchors.rightMargin: 24
+            anchors.verticalCenter: parent.verticalCenter
+            source: "Media.qml"
+        }
+        Loader {
+            anchors.left: clock.right
+            anchors.leftMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            source: "WeatherWidget.qml"
+        }
+
+        // Right: status
+        Status {
+            anchors.right: parent.right
+            anchors.rightMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+}

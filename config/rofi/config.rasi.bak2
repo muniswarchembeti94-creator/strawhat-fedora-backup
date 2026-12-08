@@ -1,0 +1,103 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    drun-display-format: "{name}";
+    disable-history: false;
+    sort: true;
+    matching: "fuzzy";
+    hover-select: false;
+    kb-cancel: "Escape";
+    kb-accept-entry: "Return";
+}
+
+* {
+    bg:       #0A1020F5;
+    panel:    #101B30FF;
+    selected: #173D70FF;
+    blue:     #399CFFFF;
+    text:     #E5F0FFFF;
+    muted:    #8196B5FF;
+
+    background-color: transparent;
+    text-color: @text;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 520px;
+    border: 2px;
+    border-color: @blue;
+    border-radius: 0px;
+    background-color: @bg;
+    padding: 14px;
+}
+
+mainbox {
+    background-color: transparent;
+    border: 0px;
+    padding: 0px;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @panel;
+    border: 0px;
+    border-radius: 0px;
+    padding: 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @blue;
+    background-color: transparent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @text;
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+    cursor: text;
+}
+
+listview {
+    background-color: transparent;
+    border: 0px;
+    spacing: 3px;
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    padding: 0px;
+}
+
+element {
+    background-color: transparent;
+    border: 0px;
+    border-radius: 0px;
+    padding: 10px;
+    spacing: 12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: @blue;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

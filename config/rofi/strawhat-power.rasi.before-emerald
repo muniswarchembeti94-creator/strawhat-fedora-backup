@@ -1,0 +1,74 @@
+* {
+    cream:       #DCEEFF;
+    ivory:       #DCEEFF;
+    muted:       #9BB9D6;
+    outline:     #59AFFF88;
+
+    glass:       #081525F2;
+    card:        #438BCB18;
+    sel-bg:      #438BCB55;
+
+    background-color: transparent;
+    text-color:       @ivory;
+    font:             "Inter 12";
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            560px;
+    background-color: @glass;
+    border:           2px;
+    border-color:     #438BCB;
+    border-radius:    26px;
+    padding:          26px;
+}
+
+mainbox {
+    spacing:  18px;
+    children: [ listview, message ];
+}
+
+listview {
+    columns:      2;
+    lines:        3;
+    flow:         horizontal;
+    spacing:      14px;
+    fixed-height: true;
+    scrollbar:    false;
+    cycle:        true;
+}
+
+element {
+    orientation:      vertical;
+    padding:          26px 10px;
+    border-radius:    18px;
+    background-color: @card;
+}
+
+element selected.normal {
+    background-color: @sel-bg;
+    border:           2px;
+    border-color:     #438BCB;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+}
+
+message {
+    background-color: transparent;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    background-color: transparent;
+    text-color:       @muted;
+    font:             "Inter 10";
+}

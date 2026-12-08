@@ -1,0 +1,169 @@
+* {
+    font-family: "JetBrainsMono Nerd Font Propo";
+    font-size: 15px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(10, 35, 20, 0.82);
+    color: #c8e6c9;
+    transition: background-color 0.3s ease;
+}
+
+window#waybar.hidden {
+    opacity: 0.3;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 4px;
+}
+
+#workspaces,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#pulseaudio.microphone,
+#backlight,
+#mpris,
+#custom-weather
+{
+    padding: 0 2px;
+    color: #c8e6c9;
+    background-color: transparent;
+}
+
+#custom-spotify,
+#custom-weather,
+#custom-steam {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #81c784;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#workspaces button.empty {
+    color: #c8e6c9;
+    opacity: 0.35;
+}
+
+#workspaces button:hover {
+    color: #a5d6a7;
+    opacity: 1;
+}
+
+#workspaces button.active {
+    background: #4caf50;
+    color: #0a2314;
+}
+
+#workspaces button.urgent {
+    color: #c8e6c9;
+    border-bottom: 2px solid rgba(200, 230, 201, 0.70);
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.4; }
+}
+
+#battery {
+    background-color: rgba(46, 125, 50, 0.15);
+    margin: 4px 0;
+    padding: 0 10px;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #c8e6c9;
+}
+
+#battery.warning:not(.charging) {
+    color: rgba(200, 230, 201, 0.75);
+}
+
+#battery.critical:not(.charging) {
+    color: #0a2314;
+    background-color: #d32f2f;
+}
+
+#cpu,
+#memory,
+#pulseaudio,
+#pulseaudio.microphone,
+#backlight,
+#network {
+    padding: 0 4px;
+}
+
+#temperature {
+    padding: 0 4px;
+}
+
+#temperature.critical {
+    animation: blink 1s step-end infinite;
+}
+
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
+    color: rgba(200, 230, 201, 0.40);
+}
+
+#network.disconnected {
+    color: rgba(200, 230, 201, 0.40);
+}
+
+#custom-dunst,
+#custom-caf-waybar {
+    padding: 0 4px;
+    border: 1px solid #4caf50;
+    margin: 4px 0;
+    color: #c8e6c9;
+}
+
+#hw,
+#syst,
+#bg,
+#sounds,
+#clock,
+#tray,
+#mpris,
+#niri,
+#custom-weather {
+    background-color: rgba(46, 125, 50, 0.12);
+    margin: 4px 0;
+    padding: 0 6px;
+}
+
+#clock,
+#mpris {
+    background-color: rgba(46, 125, 50, 0.15);
+}
+
+#mpris {
+    font-style: normal;
+}
+
+#mpris label {
+    color: #c8e6c9;
+}
+
+tooltip {
+    background-color: #0a2314;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #81c784;
+}
+
+tooltip label {
+    color: #c8e6c9;
+}

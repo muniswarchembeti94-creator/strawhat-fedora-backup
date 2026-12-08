@@ -1,0 +1,5 @@
+[config]
+
+[templates.quickshell]
+input_path = "/home/muniswar/.config/strawhat/theme-switcher/wallpaper-theme/matugen/template.json"
+output_path = "/home/muniswar/.config/strawhat/theme-switcher/wallpaper-theme.json"

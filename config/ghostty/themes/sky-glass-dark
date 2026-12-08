@@ -1,0 +1,25 @@
+# Sky Glass Dark — glassy / transparent theme using wallpaper blues
+background = #0c1420
+foreground = #a8d0ff
+cursor-color = #6ba5d2
+cursor-text = #0c1420
+selection-background = #1e3a5f
+selection-foreground = #a8d0ff
+palette = 0=#1a2332
+palette = 1=#ff6b6b
+palette = 2=#51cf66
+palette = 3=#ffd43b
+palette = 4=#6ba5d2
+palette = 5=#da77f2
+palette = 6=#4ecdc4
+palette = 7=#c5d0e0
+palette = 8=#5a6a7a
+palette = 9=#ff8787
+palette = 10=#69db7c
+palette = 11=#ffe066
+palette = 12=#8bb8e8
+palette = 13=#e599f7
+palette = 14=#66e0d8
+palette = 15=#ffffff
+background-opacity = 0.45
+background-blur = macos-glass-clear

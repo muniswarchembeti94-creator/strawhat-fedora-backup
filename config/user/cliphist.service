@@ -1,0 +1,10 @@
+[Unit]
+Description=Clipboard history watcher
+
+[Service]
+ExecStart=/usr/bin/wl-paste --type text --watch /usr/bin/cliphist store
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

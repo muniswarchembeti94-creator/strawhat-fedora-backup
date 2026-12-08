@@ -1,0 +1,9 @@
+Saber	com.adilhanney.saber	1.38.0	stable	system
+Rnote	com.github.flxzt.rnote	0.14.2	stable	system
+Heroic	com.heroicgameslauncher.hgl	v2.22.4	stable	system
+Bottles	com.usebottles.bottles	67.7	stable	system
+YACReader	com.yacreader.YACReader	10.5.1	stable	system
+Komikku	info.febvre.Komikku	51.5.0	stable	system
+Kaori	io.github.riyaniii.Kaori	1.0.0	stable	system
+Obsidian	md.obsidian.Obsidian	1.15.1	stable	system
+Sober	org.vinegarhq.Sober	1.8.0	stable	system

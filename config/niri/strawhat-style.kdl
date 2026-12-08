@@ -1,0 +1,14 @@
+// Straw Hat bar: blurred glass behind the bar and its menus
+layer-rule {
+    match namespace="^strawhat:bar$"
+    geometry-corner-radius 16
+    background-effect {
+        blur true
+    }
+    popups {
+        geometry-corner-radius 14
+        background-effect {
+            blur true
+        }
+    }
+}

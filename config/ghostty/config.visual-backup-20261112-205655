@@ -1,0 +1,41 @@
+# GOKU VS ZAMASU — BLUE GLASS
+
+# Window
+window-decoration = false
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+# Frosted navy glass
+background = #101827
+background-opacity = 0.68
+background-blur = true
+
+# Text and cursor
+foreground = #EAF0F7
+cursor-color = #78A8CC
+cursor-text = #101827
+
+# Selection
+selection-background = #284B70
+selection-foreground = #FFFFFF
+
+# Typography
+font-family = JetBrains Mono
+font-size = 12
+
+# Blue and silver palette
+palette = 0=#101827
+palette = 1=#F07178
+palette = 2=#78A8CC
+palette = 3=#E0C878
+palette = 4=#5490CC
+palette = 5=#C792EA
+palette = 6=#78A8CC
+palette = 7=#EAF0F7
+palette = 8=#4878C0
+palette = 9=#FF8B92
+palette = 10=#A8C0D8
+palette = 11=#F5DF9B
+palette = 12=#78A8CC
+palette = 13=#D9A8FF
+palette = 14=#B4C0D8
+palette = 15=#FFFFFF

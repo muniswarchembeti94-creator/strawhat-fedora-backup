@@ -1,0 +1,15 @@
+import QtQuick
+Text {
+    id: root
+    property date now: new Date()
+    Timer {
+        interval: 1000
+        running: true
+        repeat: true
+        onTriggered: root.now = new Date()
+    }
+    text: Qt.formatDateTime(root.now, "HH:mm")
+    color: Theme.text
+    font.pixelSize: 13
+    font.weight: Font.DemiBold
+}

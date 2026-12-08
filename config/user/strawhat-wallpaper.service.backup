@@ -1,0 +1,12 @@
+[Unit]
+Description=StrawHat Niri Wallpaper
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swaybg -i /home/muniswar/Downloads/wallhaven-g7olpq_1920x1080.png -m fill
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

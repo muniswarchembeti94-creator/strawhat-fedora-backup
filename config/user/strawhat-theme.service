@@ -1,0 +1,8 @@
+[Unit]
+Description=Strawhat bar colors from wallpaper
+[Service]
+ExecStart=%h/.config/strawhat/auto-theme.sh
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=default.target

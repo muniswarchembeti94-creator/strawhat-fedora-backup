@@ -1,0 +1,208 @@
+import QtQuick
+import Quickshell.Bluetooth
+import Quickshell.Networking
+import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
+
+Row {
+    id: root
+    spacing: 10
+
+    readonly property color dim: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.35)
+
+    // ---- Network ----
+    readonly property var devices: Networking.devices?.values ?? []
+    readonly property var activeDevice: devices.find(d => d.connected) ?? null
+    readonly property bool isWifi: activeDevice !== null && activeDevice.type === DeviceType.Wifi
+    readonly property bool isWired: activeDevice !== null && activeDevice.type === DeviceType.Wired
+    readonly property var activeNetwork: isWifi
+        ? ((activeDevice.networks?.values ?? []).find(n => n.connected) ?? null)
+        : null
+    readonly property int wifiLevel: activeNetwork
+        ? Math.max(1, Math.round(activeNetwork.signalStrength * 3))
+        : 1
+    readonly property string wifiName: activeNetwork?.name ?? ""
+
+    // ---- Audio ----
+    readonly property var sink: Pipewire.defaultAudioSink
+    PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
+    property bool volumeFlash: false
+
+    function bumpVolume(delta) {
+        const a = root.sink ? root.sink.audio : null;
+        if (!a) return;
+        a.volume = Math.max(0, Math.min(1, a.volume + delta));
+        root.volumeFlash = true;
+        flashTimer.restart();
+    }
+    function toggleMute() {
+        const a = root.sink ? root.sink.audio : null;
+        if (a) a.muted = !a.muted;
+    }
+    Timer {
+        id: flashTimer
+        interval: 1200
+        onTriggered: root.volumeFlash = false
+    }
+
+    // ---- Battery ----
+    readonly property var battery: {
+        const m = UPower.devices;
+        const list = m?.values ?? m ?? [];
+        return list.find(d => d.isLaptopBattery) ?? null;
+    }
+
+    // ---- Bluetooth ----
+    readonly property bool btOn: Bluetooth.defaultAdapter?.enabled ?? false
+    readonly property var btAdapter: Bluetooth.defaultAdapter
+    readonly property var btConnected: (btAdapter?.devices?.values ?? []).filter(d => d.connected)
+    readonly property string btLabel: {
+        if (!root.btAdapter) return "No adapter";
+        if (!root.btOn) return "Off";
+        const list = root.btConnected;
+        if (list.length === 0) return "On";
+        const d = list[0];
+        let s = d.name || d.deviceName;
+        if (d.batteryAvailable) s += " " + Math.round(d.battery * 100) + "%";
+        if (list.length > 1) s += " +" + (list.length - 1);
+        return s;
+    }
+
+    Loader {
+        anchors.verticalCenter: parent.verticalCenter
+        source: "Tray.qml"
+    }
+
+    Glyph {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: Config.showPendingIcons
+        name: "clipboard"
+    }
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 5
+        Glyph { anchors.verticalCenter: parent.verticalCenter; name: "cpu" }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Stats.cpuPercent + "%"
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 5
+        Glyph { anchors.verticalCenter: parent.verticalCenter; name: "ram" }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Stats.ramPercent + "%"
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+
+    Glyph {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: Config.showPendingIcons
+        name: "bell"
+    }
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.battery !== null
+        spacing: 6
+
+        BatteryIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            level: root.battery?.percentage ?? 0
+            charging: root.battery?.state === UPowerDeviceState.Charging
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Math.round((root.battery?.percentage ?? 0) * 100) + "%"
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+
+    // Wifi: hover reveals the network name
+    BarButton {
+        id: wifiBtn
+        anchors.verticalCenter: parent.verticalCenter
+        visible: !root.isWired
+        clickable: false
+        spacing: 6
+
+        WifiIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            color: Theme.gold
+            offline: root.activeDevice === null
+            level: root.wifiLevel
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: wifiBtn.hovered && root.wifiName !== ""
+            text: root.wifiName
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.isWired
+        text: "LAN"
+        color: Theme.text
+        font.pixelSize: Theme.fontSize - 1
+        font.weight: Font.DemiBold
+    }
+
+    // Bluetooth: click toggles the adapter, hover shows the connected device
+    BarButton {
+        id: btBtn
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+        onClicked: {
+            if (root.btAdapter) root.btAdapter.enabled = !root.btAdapter.enabled;
+        }
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            name: "bluetooth"
+            color: !root.btOn ? root.dim
+                 : (root.btConnected.length > 0 ? Theme.gold : Theme.text)
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: btBtn.hovered
+            width: Math.min(implicitWidth, 200)
+            elide: Text.ElideRight
+            text: root.btLabel
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+
+    // Volume: click = mute, scroll = +/-5%, hover or scroll shows the percentage
+    BarButton {
+        id: volBtn
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+        onClicked: root.toggleMute()
+        onWheeled: ev => root.bumpVolume(ev.angleDelta.y > 0 ? 0.05 : -0.05)
+
+        VolumeIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            volume: root.sink?.audio?.volume ?? 0
+            muted: root.sink?.audio?.muted ?? false
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: volBtn.hovered || root.volumeFlash
+            text: Math.round((root.sink?.audio?.volume ?? 0) * 100) + "%"
+            color: Theme.text
+            font.pixelSize: Theme.fontSize
+        }
+    }
+}

@@ -1,0 +1,24 @@
+repo id                                                  repo name
+adoptium-temurin-java-repository                         Adoptium
+brave-browser                                            Brave Browser
+copr:copr.fedorainfracloud.org:ashbuk:Hyprland-Fedora    Copr repo for Hyprland-Fedora owned by ashbuk
+copr:copr.fedorainfracloud.org:avengemedia:dms           Copr repo for dms owned by avengemedia
+copr:copr.fedorainfracloud.org:derisis13:ani-cli         Copr repo for ani-cli owned by derisis13
+copr:copr.fedorainfracloud.org:duxlabs:dms               Copr repo for dms owned by duxlabs
+copr:copr.fedorainfracloud.org:faugus:faugus-launcher    Copr repo for faugus-launcher owned by faugus
+copr:copr.fedorainfracloud.org:lionheartp:Hyprland       Copr repo for Hyprland owned by lionheartp
+copr:copr.fedorainfracloud.org:phracek:PyCharm           Copr repo for PyCharm owned by phracek
+copr:copr.fedorainfracloud.org:relativesure:all-packages Copr repo for all-packages owned by relativesure
+coprdep:copr.fedorainfracloud.org:avengemedia:danklinux  Copr copr.fedorainfracloud.org/avengemedia/dms runtime dependency #1 - avengemedia/danklinux
+coprdep:copr.fedorainfracloud.org:duxlabs:dux-repo       Copr copr.fedorainfracloud.org/duxlabs/dms runtime dependency #1 - duxlabs/dux-repo
+fedora                                                   Fedora 44 - x86_64
+fedora-cisco-openh264                                    Fedora 44 openh264 (From Cisco) - x86_64
+fedora-spotify                                           negativo17 - Spotify
+google-chrome                                            google-chrome
+librewolf                                                LibreWolf Software Repository
+rpmfusion-free                                           RPM Fusion for Fedora 44 - Free
+rpmfusion-free-updates                                   RPM Fusion for Fedora 44 - Free - Updates
+rpmfusion-nonfree-nvidia-driver                          RPM Fusion for Fedora 44 - Nonfree - NVIDIA Driver
+rpmfusion-nonfree-steam                                  RPM Fusion for Fedora 44 - Nonfree - Steam
+terra                                                    Terra 44
+updates                                                  Fedora 44 - x86_64 - Updates

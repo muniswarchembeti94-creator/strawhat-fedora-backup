@@ -1,0 +1,97 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+PanelWindow {
+    id: bar
+    required property var modelData
+    screen: modelData
+
+    anchors {
+        left: true
+        right: true
+        top: true
+    }
+
+    margins {
+        left: 8
+        right: 8
+        top: 8
+    }
+
+    exclusionMode: ExclusionMode.Auto
+    implicitHeight: 38
+    color: "transparent"
+
+    WlrLayershell.namespace: "strawhat:bar"
+
+    Rectangle {
+        anchors.fill: parent
+        radius: 13
+        color: "#E60B1213"
+        border.width: 1
+        border.color: "#66476455"
+
+        // LEFT: Fedora logo + workspaces
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 15
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 13
+
+            Logo {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Rectangle {
+                width: 1
+                height: 20
+                color: "#80648E75"
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Workspaces {
+                anchors.verticalCenter: parent.verticalCenter
+                outputName: bar.screen.name
+            }
+
+            FocusedWindow {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
+
+        // CENTRE: Clock locked to the exact screen centre.
+        // Music and weather flank it independently.
+        Clock {
+            id: centreClock
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        Loader {
+            id: musicLoader
+            anchors.right: centreClock.left
+            anchors.rightMargin: 18
+            anchors.verticalCenter: parent.verticalCenter
+            width: item ? item.implicitWidth : 0
+            source: "Music.qml"
+        }
+
+        Loader {
+            id: weatherLoader
+            anchors.left: centreClock.right
+            anchors.leftMargin: 18
+            anchors.verticalCenter: parent.verticalCenter
+            width: item && item.label !== "" ? item.implicitWidth : 0
+            visible: item ? item.label !== "" : false
+            source: "WeatherWidget.qml"
+        }
+
+        // RIGHT: System components
+        Status {
+            anchors.right: parent.right
+            anchors.rightMargin: 15
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+}

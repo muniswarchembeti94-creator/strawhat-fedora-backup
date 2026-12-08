@@ -1,0 +1,59 @@
+# STRAW HAT — Emerald Glass
+
+font_family      JetBrains Mono
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        11.5
+
+# Glass background
+background       #07140f
+foreground       #d9fbe8
+background_opacity 0.84
+
+# Emerald palette
+selection_foreground #07140f
+selection_background #72f1a8
+
+cursor              #72f1a8
+cursor_text_color   #07140f
+
+color0  #101b16
+color1  #f07178
+color2  #72f1a8
+color3  #e0c878
+color4  #79b8ff
+color5  #c792ea
+color6  #65d9c5
+color7  #d9fbe8
+
+color8  #52665a
+color9  #ff8b92
+color10 #9bffbf
+color11 #f5df9b
+color12 #9acbff
+color13 #d9a8ff
+color14 #8af0dc
+color15 #ffffff
+
+# Minimal window
+hide_window_decorations yes
+window_padding_width 12
+confirm_os_window_close 0
+enable_audio_bell no
+
+# EMERALD GLASS OVERRIDE
+background #09251b
+background_opacity 0.72
+background_blur 32
+
+# Rich emerald glass palette
+foreground #d8ffe8
+selection_background #246b49
+selection_foreground #effff4
+cursor #75ffad
+cursor_text_color #09251b
+
+# Subtle green window edge
+active_border_color #3bba79
+inactive_border_color #174b35

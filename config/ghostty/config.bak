@@ -1,0 +1,35 @@
+
+palette = 0=#141817
+palette = 1=#ff6b6b
+palette = 2=#a9b89a
+palette = 3=#d4a04a
+palette = 4=#b7b9a6
+palette = 5=#da77f2
+palette = 6=#8ba3a8
+palette = 7=#e8dcc4
+palette = 8=#5c6660
+palette = 9=#ff8787
+palette = 10=#c4d0b0
+palette = 11=#e0bd78
+palette = 12=#d4c9a8
+palette = 13=#e599f7
+palette = 14=#66e0d8
+palette = 15=#ffffff
+
+
+window-decoration = false
+
+# Added by iglass (https://github.com/vukkt/iglass). Remove with: iglass uninstall
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+# Frosted glass
+
+# Deep Blue Frosted Glass
+background = #0f1210
+background-opacity = 0.68
+background-blur = true
+foreground = #e8dcc4
+cursor-color = #d4c9a8
+cursor-text = #141817
+selection-background = #3a3a30
+selection-foreground = #e8dcc4

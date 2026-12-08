@@ -1,0 +1,25 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+Singleton {
+    readonly property color background: "#17130b"
+    readonly property color surfaceHigh: "#17130b"
+    readonly property color gold: "#ffc107"
+    readonly property color goldDim: "#ffc107"
+    readonly property color textOnGold: "#000000"
+    readonly property color text: "#ebe1d4"
+    readonly property color textSecondary: "#a67e08"
+    readonly property color outline: "#ffc107"
+    readonly property color red: "#c0283c"
+    readonly property color green: "#1ed760"
+    readonly property bool barAtTop: true
+    readonly property int barHeight: 32
+    readonly property int barRadius: 10
+    readonly property int barMargin: 6
+    readonly property real barOpacity: 1
+    readonly property color barBackground: background
+    readonly property color barBorder: background
+    readonly property int iconSize: 13
+    readonly property int pillSize: 22
+    readonly property int fontSize: 12
+}

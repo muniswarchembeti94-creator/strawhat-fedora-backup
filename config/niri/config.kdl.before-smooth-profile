@@ -1,0 +1,191 @@
+spawn-at-startup "swaybg" "-i" "/home/muniswar/wallpapers/wallhaven-rqyqkj_1920x1080.png" "-m" "fill"
+blur {
+    passes 4
+    offset 6
+    noise 0.02
+    saturation 1.0
+}
+
+// This config is in the KDL format: https://kdl.dev
+// "/-" comments out the following node.
+// Check the wiki for a full description of the configuration:
+// https://niri-wm.github.io/niri/Configuration:-Introduction
+
+input {
+    keyboard {
+        xkb {
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    mouse {
+    }
+
+    trackpoint {
+    }
+}
+
+/-output "eDP-1" {
+    mode "1920x1080@120.030"
+    scale 2
+    transform "normal"
+    position x=1280 y=0
+}
+
+layout {
+    background-color "transparent"
+    gaps 8
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+focus-ring {
+        width 1.5
+        active-color "#E8DDC5"
+        inactive-color "#505050"
+    }
+    border {
+        off
+        width 4
+        active-color "#ffc87f"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+    }
+
+    shadow {
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+
+    struts {
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=650 epsilon=0.00005
+    }
+
+    window-open {
+        duration-ms 220
+        curve "cubic-bezier" 0.16 1 0.3 1
+    }
+
+    window-close {
+        duration-ms 190
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=600 epsilon=0.00005
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=650 epsilon=0.00005
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=650 epsilon=0.00005
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.8 stiffness=800 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.8 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=600 epsilon=0.00005
+    }
+
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=650 epsilon=0.0005
+    }
+}
+
+
+
+
+
+
+
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+
+// StrawHat bar
+
+// Wallpaper: normal desktop
+spawn-at-startup "swww-daemon"
+// Wallpaper: Overview backdrop
+spawn-at-startup "swww-daemon"
+spawn-at-startup "swww-daemon" "--namespace" "backdrop"
+
+// Put the backdrop instance into Overview
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+
+
+include "strawhat-binds.kdl"
+
+
+
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    draw-border-with-background false
+    geometry-corner-radius 16
+    clip-to-geometry true
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+window-rule {
+    match app-id="^brave-browser$"
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}

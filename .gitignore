@@ -1,0 +1,9 @@
+.env
+.env.*
+*.secret
+*credentials*
+*token*
+*.key
+*.pem
+id_rsa
+id_ed25519

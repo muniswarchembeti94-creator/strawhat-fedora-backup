@@ -1,0 +1,36 @@
+import QtQuick
+Row {
+    id: root
+    required property string outputName
+    spacing: 6
+    Repeater {
+        model: Niri.workspacesFor(root.outputName)
+        delegate: Rectangle {
+            id: pill
+            required property var modelData
+            readonly property bool active: modelData.is_active
+            anchors.verticalCenter: parent.verticalCenter
+            width: active ? 22 : 16
+            height: active ? 22 : 16
+            radius: 6
+            color: active ? Theme.gold : Qt.rgba(1, 1, 1, 0.08)
+            border.width: active ? 0 : 1
+            border.color: Qt.rgba(0.72, 0.88, 1, 0.55)
+            Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.InOutQuad } }
+            Behavior on height { NumberAnimation { duration: 180; easing.type: Easing.InOutQuad } }
+            Behavior on color { ColorAnimation { duration: 180 } }
+            Text {
+                anchors.centerIn: parent
+                text: pill.modelData.idx
+                color: pill.active ? Theme.textOnGold : Theme.text
+                font.pixelSize: pill.active ? 11 : 9
+                font.weight: Font.DemiBold
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Niri.focusWorkspace(pill.modelData.idx)
+            }
+        }
+    }
+}

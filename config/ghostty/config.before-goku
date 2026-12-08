@@ -1,0 +1,35 @@
+# STRAW HAT — GRAPHITE GLASS
+
+window-decoration = false
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+font-family = JetBrains Mono
+font-size = 12
+
+background = 232A2E
+foreground = E8E5DC
+background-opacity = 0.82
+background-blur = true
+
+cursor-color = CCC2A8
+cursor-text = 232A2E
+
+selection-background = 414949
+selection-foreground = E8E5DC
+
+palette = 0=#232A2E
+palette = 1=#D98B80
+palette = 2=#9AA093
+palette = 3=#CCC2A8
+palette = 4=#656E68
+palette = 5=#A99AAB
+palette = 6=#819B9A
+palette = 7=#E8E5DC
+palette = 8=#656E68
+palette = 9=#E6A096
+palette = 10=#B3B9AA
+palette = 11=#DDD1B5
+palette = 12=#9AA093
+palette = 13=#BCAFC0
+palette = 14=#A1B5B1
+palette = 15=#FFFFFF

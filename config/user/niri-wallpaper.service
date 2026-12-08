@@ -1,0 +1,13 @@
+[Unit]
+Description=Niri Permanent Wallpaper
+PartOf=niri.service
+After=niri.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swaybg -i /home/muniswar/wallpapers/wallhaven-rqyqkj_1920x1080.png -m fill
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

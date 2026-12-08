@@ -1,0 +1,12 @@
+background-opacity = 0.65
+background = #0a1628
+foreground = #c8e0ff
+cursor-color = #7eb8ff
+
+# Critical lines that stop the solid color on focus
+background-opacity = 0.65
+background = #0a1628
+
+window-padding-x = 12
+window-padding-y = 12
+font-size = 12

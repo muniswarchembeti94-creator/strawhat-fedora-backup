@@ -1,0 +1,81 @@
+* {
+  bg: #0B1819E8;
+  bg-alt: #182828;
+  fg: #E4EBDD;
+  muted: #AFBE95;
+  accent: #7D906E;
+
+  background-color: transparent;
+  text-color: @fg;
+}
+
+window {
+  background-color: @bg;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 14px;
+  width: 560px;
+}
+
+mainbox {
+  padding: 14px;
+  spacing: 10px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border-radius: 10px;
+  padding: 10px 12px;
+  spacing: 8px;
+}
+
+prompt {
+  text-color: @accent;
+}
+
+entry {
+  text-color: @fg;
+}
+
+listview {
+  lines: 8;
+  spacing: 4px;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+element selected.normal {
+  background-color: #284A48;
+  text-color: #E4EBDD;
+}
+
+/* Emerald inner surfaces */
+textbox {
+    background-color: transparent;
+    text-color: #E4EBDD;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: #E4EBDD;
+}
+
+element alternate.normal {
+    background-color: #182828;
+    text-color: #E4EBDD;
+}
+
+element selected.normal {
+    background-color: #284A48;
+    text-color: #E4EBDD;
+}
+
+scrollbar {
+    background-color: #182828;
+    handle-color: #7D906E;
+}
+

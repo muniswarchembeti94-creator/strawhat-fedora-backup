@@ -1,0 +1,98 @@
+* {
+    cream: #CCC2A8;
+    ivory: #E7E4DA;
+    muted: #9AA093;
+    outline: #656E6880;
+
+    glass: #101413FF;
+    card: #101413FF;
+    sel-bg: #79d7c155;
+
+    background-color: transparent;
+    text-color: @ivory;
+    font: "JetBrains Mono 12";
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    x-offset: 0px;
+    y-offset: 0px;
+    width: 560px;
+    background-color: @glass;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    spacing: 10px;
+    padding: 11px 14px;
+    background-color: @card;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @cream;
+    font: "JetBrains Mono Bold 12";
+}
+
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 5px;
+    scrollbar: false;
+    cycle: true;
+    dynamic: true;
+    fixed-height: false;
+}
+
+element {
+    padding: 10px 14px;
+    spacing: 14px;
+    border-radius: 10px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @ivory;
+}
+
+element selected.normal {
+    background-color: @sel-bg;
+    text-color: @cream;
+    border: 1px;
+    border-color: @cream;
+}
+
+element-icon {
+    size: 32px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    highlight: bold;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+@import "strawhat-dynamic.rasi"

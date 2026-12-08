@@ -1,0 +1,17 @@
+{
+  "name": "StrawHat Engine",
+  "family": "Dynamic",
+  "bgBase": "#141717",
+  "bgSurface": "#1F2222",
+  "bgHover": "#2B2E2F",
+  "bgSelected": "#303334",
+  "bgBorder": "#6A6C6D",
+  "textPrimary": "#F1F2F4",
+  "textSecondary": "#BFC3CA",
+  "textMuted": "#9A9FA8",
+  "accentPrimary": "#99AFB6",
+  "accentCyan": "#ECE5C7",
+  "accentGreen": "#74D69A",
+  "accentOrange": "#F4C76B",
+  "accentRed": "#FF7C83"
+}

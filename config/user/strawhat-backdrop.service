@@ -1,0 +1,12 @@
+[Unit]
+Description=StrawHat Niri Overview Wallpaper Backdrop
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/strawhat-backdrop.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

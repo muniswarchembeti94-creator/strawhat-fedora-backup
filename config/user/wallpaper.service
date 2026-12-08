@@ -1,0 +1,10 @@
+[Unit]
+Description=Permanent Niri wallpaper
+
+[Service]
+ExecStart=/usr/bin/swaybg -i /home/muniswar/wallpapers/wallhaven-gw1dye_1920x1080.png -m fill
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

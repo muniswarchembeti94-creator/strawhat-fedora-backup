@@ -1,0 +1,36 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+Singleton {
+    // Straw Hat palette: the single source of truth
+    readonly property color background: "#151011"
+    readonly property color surface: "#1c1617"
+    readonly property color surfaceElevated: "#241c1d"
+    readonly property color surfaceHigh: "#2e2425"
+    readonly property color surfaceHighest: "#3a2e30"
+    readonly property color gold: "#e0a84f"
+    readonly property color textOnGold: "#151011"
+    readonly property color red: "#c0283c"
+    readonly property color redContainer: "#4a1a22"
+    readonly property color outline: "#6b1522"
+    readonly property color text: "#f0e6cc"
+    readonly property color textSecondary: "#d6c8a8"
+    readonly property color error: "#e0524a"
+
+    // Bar placement. true = top edge, reserves space.
+    // false = bottom, no reserved space (safe to run next to DMS).
+    readonly property bool barAtTop: true
+
+    // Metrics
+    readonly property int barHeight: 40
+    readonly property int barRadius: 12
+    readonly property int barMargin: 6
+    readonly property real barOpacity: 0.85
+    readonly property color barBackground: Qt.rgba(background.r, background.g, background.b, barOpacity)
+    readonly property color barBorder: Qt.rgba(outline.r, outline.g, outline.b, 0.6)
+    readonly property int iconSize: 18
+    readonly property int pillSize: 22
+    readonly property int pillWide: 34
+    readonly property int fontSize: 13
+}

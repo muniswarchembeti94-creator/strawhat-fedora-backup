@@ -1,0 +1,94 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+PanelWindow {
+    id: bar
+
+    required property var modelData
+    screen: modelData
+
+    anchors {
+        left: true
+        right: true
+        top: Theme.barAtTop
+        bottom: !Theme.barAtTop
+    }
+    margins {
+        left: Theme.barMargin
+        right: Theme.barMargin
+        top: Theme.barAtTop ? Theme.barMargin : 0
+        bottom: Theme.barAtTop ? 0 : Theme.barMargin
+    }
+    exclusionMode: Theme.barAtTop ? ExclusionMode.Auto : ExclusionMode.Ignore
+
+    implicitHeight: Theme.barHeight
+    color: "transparent"
+
+    WlrLayershell.namespace: "strawhat:bar"
+
+    // Invisible helper: turns the wallpaper into the bar colours
+    Loader { source: "WallpaperSampler.qml" }
+
+    Rectangle {
+        anchors.fill: parent
+        id: barBody
+        radius: Theme.barRadius
+        clip: true
+        color: Theme.barBackground
+        border.width: 1
+        border.color: Theme.barBorder
+
+        // Left: logo, workspaces, focused window
+        
+    
+    
+    Row {
+            anchors.left: parent.left
+            anchors.leftMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 12
+
+            Logo { anchors.verticalCenter: parent.verticalCenter }
+            Workspaces {
+                anchors.verticalCenter: parent.verticalCenter
+                outputName: bar.screen.name
+            }
+            
+            
+            
+            Loader {
+                anchors.verticalCenter: parent.verticalCenter
+                source: "FocusedWindow.qml"
+            }
+        }
+
+        // Center: clock at the exact center, media on its left, weather on its right
+        
+        Loader {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.rightMargin: 24
+            anchors.verticalCenter: parent.verticalCenter
+            source: "Music.qml"
+        }
+        
+
+        // Right: status
+        Status {
+            anchors.right: parent.right
+            anchors.rightMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    
+    
+
+    
+
+    Clock {
+        id: centerClock
+        anchors.horizontalCenter: barBody.horizontalCenter
+        anchors.verticalCenter: barBody.verticalCenter
+        z: 5
+    }
+}
+}

@@ -1,0 +1,125 @@
+import QtQuick
+import Quickshell.Io
+import Quickshell.Services.Mpris
+
+// Music: cava bars react to any sound; track title and controls show when a player exists
+Row {
+    id: root
+    spacing: 10
+
+    // true  = cava always runs, so the bars react to any sound (a little background work)
+    // false = cava runs only while a media player is playing
+    property bool cavaAlways: true
+
+    readonly property var player: {
+        const list = Mpris.players?.values ?? [];
+        return list.find(p => p.isPlaying) ?? list[0] ?? null;
+    }
+    readonly property bool hasPlayer: player !== null
+    readonly property bool playing: player?.isPlaying ?? false
+    property bool soundHeard: false
+    readonly property bool active: hasPlayer || soundHeard
+    visible: active
+
+    onPlayerChanged: console.log("strawhat: music player =", player ? player.identity : "none")
+    Component.onCompleted: console.log("strawhat: music widget loaded, players found:",
+                                       (Mpris.players?.values ?? []).length)
+
+    // Visualizer
+    Process {
+        id: cava
+        running: root.cavaAlways || root.playing
+        command: ["sh", "-c", "exec cava -p \"$HOME/.config/strawhat/cava.conf\""]
+        stdout: SplitParser {
+            onRead: data => {
+                const vals = data.split(";").filter(s => s !== "").map(s => Math.min(1, Number(s) / 100));
+                bars.values = vals;
+                let peak = 0;
+                for (const v of vals) if (v > peak) peak = v;
+                if (peak > 0.04) {
+                    root.soundHeard = true;
+                    quiet.restart();
+                }
+            }
+        }
+        onRunningChanged: {
+            if (!running) {
+                bars.values = [];
+                root.soundHeard = false;
+            }
+        }
+    }
+
+    // bars hide again 3 seconds after the sound stops
+    Timer {
+        id: quiet
+        interval: 3000
+        onTriggered: root.soundHeard = false
+    }
+
+    CavaBars {
+        id: bars
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.soundHeard || root.playing
+    }
+
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.hasPlayer
+        width: Math.min(implicitWidth, Config.mediaTextMaxWidth)
+        elide: Text.ElideRight
+        text: (root.player?.trackTitle ?? "")
+              + (root.player?.trackArtist ? " • " + root.player.trackArtist : "")
+        color: Theme.text
+        font.pixelSize: Theme.fontSize
+    }
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.hasPlayer
+        spacing: 8
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            name: "prev"
+            opacity: (root.player?.canGoPrevious ?? false) ? 1 : 0.35
+            MouseArea {
+                anchors.fill: parent
+                enabled: root.player?.canGoPrevious ?? false
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player.previous()
+            }
+        }
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 24; height: 24; radius: 12
+            color: Theme.gold
+            Glyph {
+                anchors.centerIn: parent
+                width: 14; height: 14
+                name: root.playing ? "pause" : "play"
+                color: Theme.textOnGold
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player?.togglePlaying()
+            }
+        }
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            name: "next"
+            opacity: (root.player?.canGoNext ?? false) ? 1 : 0.35
+            MouseArea {
+                anchors.fill: parent
+                enabled: root.player?.canGoNext ?? false
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.player.next()
+            }
+        }
+    }
+}

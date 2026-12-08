@@ -1,0 +1,4 @@
+module StrawHat.Wallpaper
+WallpaperManager 1.0 WallpaperManager.qml
+singleton WallpaperService 1.0 WallpaperService.qml
+DefaultTheme 1.0 DefaultTheme.qml

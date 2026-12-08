@@ -1,0 +1,57 @@
+# =================================
+# STRAWHAT — GHOSTTY
+# =================================
+
+# Font
+font-family = JetBrains Mono
+font-size = 12
+font-thicken = true
+
+# Window
+window-decoration = false
+window-padding-x = 12
+window-padding-y = 12
+window-theme = ghostty
+background-opacity = 0.90
+gtk-titlebar = false
+# gtk-single-instance = true
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+
+# Scrollback
+
+# Behavior
+mouse-hide-while-typing = true
+confirm-close-surface = false
+app-notifications = false
+
+# Shell integration
+shell-integration = detect
+shell-integration-features = cursor,sudo,title,no-cursor
+
+# Tabs
+keybind = ctrl+t=new_tab
+keybind = ctrl+shift+n=new_window
+keybind = ctrl+q=close_surface
+
+# Splits
+keybind = ctrl+shift+o=new_split:right
+keybind = ctrl+shift+e=new_split:down
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+l=goto_split:right
+
+# Font controls
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+zero=reset_font_size
+
+# Custom
+keybind = shift+enter=text:\n
+
+# Dynamic StrawHat palette
+config-file = strawhat-dynamic.ghostty
+config-file = ?user.conf

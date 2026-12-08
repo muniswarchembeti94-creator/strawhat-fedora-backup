@@ -1,0 +1,12 @@
+[Unit]
+Description=Permanent StrawHat Wallpaper
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swaybg -i %h/wallpapers/wallhaven-gw1dye_1920x1080.png -m fill
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

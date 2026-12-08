@@ -1,0 +1,74 @@
+* {
+  bg: #101827E8;
+  bg-alt: #1C304A;
+  fg: #EAF0F7;
+  muted: #B4C0D8;
+  accent: #5490CC;
+
+  background-color: transparent;
+  text-color: @fg;
+}
+
+window {
+  background-color: @bg;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 14px;
+  width: 560px;
+}
+
+mainbox {
+  padding: 14px;
+  spacing: 10px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border-radius: 10px;
+  padding: 10px 12px;
+  spacing: 8px;
+}
+
+prompt {
+  text-color: @accent;
+}
+
+entry {
+  text-color: @fg;
+}
+
+listview {
+  lines: 8;
+  spacing: 4px;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+element normal.normal {
+  background-color: transparent;
+  text-color: @fg;
+}
+
+element alternate.normal {
+  background-color: @bg-alt;
+  text-color: @fg;
+}
+
+element selected.normal {
+  background-color: #284B70;
+  text-color: #FFFFFF;
+}
+
+textbox {
+  background-color: transparent;
+  text-color: @fg;
+}
+
+scrollbar {
+  background-color: @bg-alt;
+  handle-color: @accent;
+}

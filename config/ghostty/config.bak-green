@@ -1,0 +1,57 @@
+# STRAW HAT — Emerald Glass
+
+# Emerald palette
+palette = 0=#071A12
+palette = 1=#B85C68
+palette = 2=#39C982
+palette = 3=#B5C98A
+palette = 4=#398F68
+palette = 5=#65B88D
+palette = 6=#54C9A0
+palette = 7=#DDF5E6
+palette = 8=#345344
+palette = 9=#E07883
+palette = 10=#65E6A0
+palette = 11=#D0E6A3
+palette = 12=#55B987
+palette = 13=#91D9AF
+palette = 14=#80E8C0
+palette = 15=#F2FFF5
+
+# Window
+window-decoration = false
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+# Emerald frosted glass
+background = #101827
+background-opacity = 0.68
+background-blur = true
+
+foreground = #EAF0F7
+cursor-color = #65E6A0
+cursor-text = #071A12
+
+selection-background = #245D40
+selection-foreground = #FFFFFF
+
+# Typography
+font-family = JetBrains Mono
+font-size = 12
+
+# BLUE GLASS — Goku vs Zamasu
+palette = 0=#101827
+palette = 1=#F07178
+palette = 2=#78A8CC
+palette = 3=#E0C878
+palette = 4=#5490CC
+palette = 5=#C792EA
+palette = 6=#78A8CC
+palette = 7=#EAF0F7
+palette = 8=#4878C0
+palette = 9=#FF8B92
+palette = 10=#A8C0D8
+palette = 11=#F5DF9B
+palette = 12=#78A8CC
+palette = 13=#D9A8FF
+palette = 14=#B4C0D8
+palette = 15=#FFFFFF

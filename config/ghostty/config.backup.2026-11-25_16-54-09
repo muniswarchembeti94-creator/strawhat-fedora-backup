@@ -1,0 +1,41 @@
+# STRAW HAT — GRAPHITE GLASS
+
+window-decoration = false
+config-file = ?"/home/muniswar/.config/ghostty/iglass.ghostty"
+
+font-family = JetBrains Mono
+font-size = 12
+
+# Wallpaper palette: Graphite / Stone / Sage
+background = 232A2E
+foreground = E7E4DA
+cursor-color = CCC2A8
+cursor-text = 232A2E
+selection-background = 414949
+selection-foreground = E7E4DA
+palette = 0=#232A2E
+palette = 1=#C98278
+palette = 2=#9AA093
+palette = 3=#CCC2A8
+palette = 4=#87999A
+palette = 5=#A69AAB
+palette = 6=#9AADA8
+palette = 7=#E7E4DA
+palette = 8=#656E68
+palette = 9=#D99A90
+palette = 10=#B4B9AC
+palette = 11=#DED4BC
+palette = 12=#A8B5B2
+palette = 13=#BBAFC4
+palette = 14=#BBC9C1
+palette = 15=#FFFFFF
+
+background-opacity = 0.82
+background-blur = true
+
+# StrawHat dynamic theme palette
+config-file = ?"/home/muniswar/.config/ghostty/strawhat-dynamic.ghostty"
+keybind = ctrl+u=goto_split:up
+keybind = ctrl+j=goto_split:down
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+k=goto_split:right

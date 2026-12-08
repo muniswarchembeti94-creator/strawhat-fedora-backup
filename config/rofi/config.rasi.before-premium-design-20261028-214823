@@ -1,0 +1,94 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    font: "monospace 10";
+}
+
+* {
+    background-color: transparent;
+    text-color: #f0e6cc;
+}
+
+window {
+    width: 22%;
+    location: center;
+    anchor: center;
+    transparency: "real";
+    background-color: rgba(21, 16, 17, 0.94);
+    border: 2px;
+    border-color: #e0a84f;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: rgba(36, 28, 29, 0.98);
+    border: 1px;
+    border-color: #6b1522;
+    border-radius: 9px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: #ffd166;
+}
+
+entry {
+    background-color: transparent;
+    text-color: #f0e6cc;
+    placeholder: "Search applications...";
+    placeholder-color: #ad9b91;
+    cursor-color: #e0a84f;
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines: 8;
+    fixed-height: true;
+    spacing: 5px;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: #d6c8a8;
+    border-radius: 8px;
+    padding: 7px 9px;
+    spacing: 10px;
+    children: [ element-icon, element-text ];
+    orientation: horizontal;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: #d6c8a8;
+}
+
+element selected.normal {
+    background-color: rgba(74, 26, 34, 0.98);
+    text-color: #fff1dc;
+    border: 1px;
+    border-color: #e0a84f;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
